@@ -41,19 +41,43 @@
 		GOTO M30
 	END
 	
-	ADD_TRANS_ACTION BOY3 
-	BEGIN 0 END
-	BEGIN 0 END 
-	~
-		IncrementGlobal("XA_LC_SlaveKidsFreed", "GLOBAL", 1)
-	~
+	// BOY3
 	
-	ADD_TRANS_ACTION GIRL1 
-	BEGIN 1 END
-	BEGIN 0 END 
+	ADD_TRANS_TRIGGER BOY3 1 
 	~
-		IncrementGlobal("XA_LC_SlaveKidsFreed", "GLOBAL", 1)
+		!AreaCheck("AR0405")
 	~
+	DO 0
+
+	EXTEND_BOTTOM BOY3 1
+		IF ~
+			AreaCheck("AR0405")
+		~ THEN DO ~
+			IncrementGlobal("XA_LC_SlaveKidsFreed","GLOBAL",1)
+			AddexperienceParty(2500)
+			EscapeArea()
+		~
+		EXIT
+	END
+
+	// GIRL1
+
+	ADD_TRANS_TRIGGER GIRL1 1
+	~
+		!AreaCheck("AR0405")
+	~
+	DO 0
+
+	EXTEND_BOTTOM GIRL1 1
+		IF ~
+			AreaCheck("AR0405")
+		~ THEN DO ~
+			IncrementGlobal("XA_LC_SlaveKidsFreed","GLOBAL",1)
+			AddexperienceParty(2500)
+			EscapeArea()
+		~
+		EXIT
+	END
 	
 	ADD_TRANS_ACTION PPIRENI2
 	BEGIN 36 END

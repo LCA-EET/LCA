@@ -163,14 +163,12 @@ APPEND_EARLY HABREGA
 		
 		IF ~
 			Global("XA_LC_CorwinContinue", "GLOBAL", 2) // continues romance
-			!Alignment(Player1,MASK_EVIL)
 		~
 		THEN REPLY @42 /* ~One moment... (Write a romantic letter to Captain Schael Corwin of the Flaming Fist).~ */
 		GOTO M31A
 		
 		IF ~
 			Global("XA_LC_CorwinContinue", "GLOBAL", 1) // friendship
-			!Alignment(Player1,MASK_EVIL)
 		~
 		THEN REPLY @43 /* ~One moment... (Write a letter to Captain Schael Corwin of the Flaming Fist).~ */
 		GOTO M32A
@@ -371,14 +369,12 @@ APPEND HABREGA
 		SAY @19 /* ~Yes, of course. Do you have a letter you'd like to include as well?~ */
 		IF ~
 			Global("XA_LC_CorwinContinue", "GLOBAL", 2) // continues romance
-			!Alignment(Player1,MASK_EVIL)
 		~
 		THEN REPLY @20 /* ~Yes, give me a moment. (Write a romantic letter to Captain Schael Corwin of the Flaming Fist).~ */
 		GOTO M31
 		
 		IF ~
 			Global("XA_LC_CorwinContinue", "GLOBAL", 1) // friendship
-			!Alignment(Player1,MASK_EVIL)
 		~
 		THEN REPLY @20 /* ~Yes, give me a moment. (Write a letter to Captain Schael Corwin of the Flaming Fist).~ */
 		GOTO M32

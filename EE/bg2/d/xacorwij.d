@@ -985,7 +985,7 @@ END
 //{ #region Corwin Slaver Girl Rescue - Dialog J-16 - CC OK
 IF ~
 	Global("XA_LC_CorwinSlaverPlot", "GLOBAL", 1)
-	Global("XA_LC_SlaveKidsFreed", "GLOBAL", 3)
+	GlobalGT("XA_LC_SlaveKidsFreed", "GLOBAL", 2)
 ~ THEN BEGIN XA_CorwinBGSlaverDiscuss
 	SAY @753 /* ~I hope those kids can make it to safety.~ [xalc1252] */
 	

@@ -73,7 +73,7 @@ IF ~~ THEN BEGIN XA_SlaveGirl5B
 	SAY @19  /* ~I - I don't know, I think a boy and a girl. You have to save them!~ */
 	
 	IF ~
-		Global("XA_LC_SlaveKidsFreed", "GLOBAL", 3)
+		GlobalGT("XA_LC_SlaveKidsFreed", "GLOBAL", 2)
 	~ THEN 
 	EXTERN XACORWIJ XA_SlaveGirl5C_A
 	
