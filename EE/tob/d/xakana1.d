@@ -1,7 +1,7 @@
 BEGIN ~XAKANA1~
 
 IF ~
-	Global("XA_LC_VoiceSpawn", "GLOBAL", 1)
+	Global("XA_LC_TowerVoiceSpawn", "GLOBAL", 1)
 ~ THEN BEGIN XA_Avernus
 	SAY @14
 	
@@ -17,7 +17,7 @@ IF ~~ THEN BEGIN XA_Avernus2
 	
 	IF ~~ THEN
 	DO ~
-		SetGlobal("XA_LC_VoiceSpawn", "GLOBAL", 2)
+		SetGlobal("XA_LC_TowerVoiceSpawn", "GLOBAL", 2)
 		SetGlobal("XA_LC_TowerUnlock", "GLOBAL", 1)
 		DestroySelf()
 	~

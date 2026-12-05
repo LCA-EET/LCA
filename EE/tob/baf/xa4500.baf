@@ -20,12 +20,22 @@ THEN
 END
 
 IF
-	Global("XA_LC_VoiceSpawn","MYAREA",1)
+	Global("XA_LC_TowerVoiceSpawn","GLOBAL",1)
+	InMyArea("XAKANA1")
 THEN
 	RESPONSE #100
-		SetGlobal("XA_LC_VoiceSpawn","MYAREA",2)
+		ActionOverride("XAKANA1", StartDialog("XAKANA1", Player1))
+END
+
+
+IF
+	Global("XA_LC_TowerVoiceSpawn","GLOBAL",1)
+	!InMyArea("XAKANA1")
+THEN
+	RESPONSE #100
 		CreateCreature("XAKANA1", [2165.380],SW)
 END
+
 
 IF
 	GlobalLT("XA_LC_4500Journal", "GLOBAL", 1)
