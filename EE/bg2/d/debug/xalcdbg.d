@@ -554,6 +554,13 @@ APPEND ~XALCDBG~
 			ActionOverride("XACORWIN", StartDialog("XACORWIJ", Player1))
 		~
 		EXIT
+
+		IF ~~ THEN REPLY @5179
+		DO ~
+			SetGlobal("XA_LC_UDChat", "GLOBAL", 1)
+			ActionOverride("XACORWIN", StartDialog("XACORWIJ", Player1))
+		~
+		EXIT
 		
 		IF ~~ THEN REPLY @3011/* ~Return to the previous menu.~*/
 		GOTO XA_BG2_Debug

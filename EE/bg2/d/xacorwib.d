@@ -2381,6 +2381,222 @@ IF ~~ THEN BEGIN XA_FlowerTalk4B
 	
 END
 
+IF ~
+	Global("XA_LC_UDChat", "GLOBAL", 1)
+~ THEN BEGIN XA_UDChat
+	SAY @2972 /*(She catches you looking at her, and turns away.)*/ 
+	
+	IF ~~ THEN REPLY @2973 /*~Might I ask you something?~*/
+	DO ~
+		SetGlobal("XA_LC_UDChat", "GLOBAL", 2)
+	~
+	GOTO XA_UDChat_2
+	
+	IF ~~ THEN REPLY @2975 /*~(Leave her be.)~*/
+	DO ~
+		SetGlobal("XA_LC_UDChat", "GLOBAL", 2)
+	~
+	EXIT
+END
+
+IF ~~ THEN BEGIN XA_UDChat_2
+	SAY @2976 /*~(She turns toward you.)~*/
+	
+	= @2974 /*~Of course. What's troubling you?~*/
+	
+	IF ~~ THEN REPLY @2946 /*@2946=~Have I done something to upset you?~*/
+	GOTO XA_UDChat_3
+		
+	IF ~~ THEN REPLY @2945 /*@2945=~You are, actually. You've been rather quiet of late. Distant, even.~*/
+	GOTO XA_UDChat_4
+END
+
+IF ~~ THEN BEGIN XA_UDChat_3
+	SAY @2947 /*@2947=~Upset me? No, not at all. Whatever gave you that impression?~*/
+	
+	IF ~~ THEN REPLY @2948 /*@2948=~You hardly speak to me unless we're discussing our next move. And whenever I try to get close to you, you seem to find some excuse to turn away.~*/
+	GOTO XA_UDChat_4
+			
+	IF ~~ THEN REPLY @2977 /*@2977=~You've been rather quiet of late. Distant, even.~*/
+	GOTO XA_UDChat_4
+END
+
+IF ~~ THEN BEGIN XA_UDChat_4
+	SAY @2949 /*@2949=~(Sigh.)~*/
+	
+	= @2950 /*@2950=~I suppose I have been keeping my distance. But I assure you, it has nothing to do with my feelings for you.~*/
+	
+	IF ~~ THEN REPLY @2951 /*@2951=~Then what is it?~*/
+	GOTO XA_UDChat_5
+	
+	IF ~~ THEN REPLY @2999 /*@2999=~Are you sure?~*/
+	GOTO XA_UDChat_5
+END
+
+IF ~~ THEN BEGIN XA_UDChat_5
+	SAY @2952 /*@2952=~Look around you. We're surrounded by Drow. Every conversation, every gesture, every careless glance might draw unwanted attention.~*/
+	
+	= @2953 /*@2953=~These people are suspicious by nature, and affection is hardly something they expect to see between two supposed servants of the Spider Queen.~*/
+	
+	IF ~~ THEN REPLY @2954 /*@2954=~Surely holding your hand now and then wouldn't be enough to betray us?~*/
+	GOTO XA_UDChat_5A
+	
+	IF ~~ THEN REPLY @2978 /*@2978=~I'm aware of the danger, but I wish you'd have spoken to me sooner. I was beginning to think your feelings for me had changed.~*/
+	GOTO XA_UDChat_5B
+	
+	IF ~~ THEN REPLY @2983 /*@2983=~Perhaps you're taking this too seriously. I doubt the Drow care whether we show each other a little affection.~*/
+	GOTO XA_UDChat_5C
+END
+
+
+IF ~~ THEN BEGIN XA_UDChat_5A
+	SAY @2955 /*@2955=~Perhaps not. But what of the next time? A lingering embrace? A stolen kiss when we think no one is watching?~*/
+	IF ~~ THEN
+	GOTO XA_UDChat_5A_End
+END
+
+IF ~~ THEN BEGIN XA_UDChat_5A_End
+	SAY @2956 /*@2956=~One small indulgence leads to another. And all it takes is one observant Drow to notice that we behave differently from those around us.~*/
+	
+	IF ~~ THEN REPLY @2957 /*@2957=~So we're to pretend we mean nothing to one another?~*/
+	GOTO XA_UDChat_6A
+	
+	IF ~~ THEN REPLY @2979 /*@2979=~If keeping our cover means pretending we don't care about one another, then so be it. We have more important things to worry about.~*/
+	DO ~
+		SetGlobal("XA_LC_UDChatEndPoorly", "LOCALS", 1)
+	~
+	GOTO XA_UDChat_End
+	
+	IF ~~ THEN REPLY @2988 /*@2988=~I understand, but that doesn't mean I have to like it. I miss being close to you.~*/
+	GOTO XA_UDChat_7
+END
+
+IF ~~ THEN BEGIN XA_UDChat_5B
+	SAY @2982 /*@2982=~(Her expression softens.)~*/
+	
+	= @2965 /*@2965=~I... I'm sorry. That was never my intention.~*/
+	
+	= @2980 /*@2980=~I've been so concerned with keeping us alive that I failed to consider how my behavior might appear to you.~*/
+	
+	= @2981 /*@2981=~But please, never mistake my caution for a lack of affection. Nothing could be further from the truth.~*/
+	
+	COPY_TRANS XACORWIB XA_UDChat_5A_End
+END
+
+IF ~~ THEN BEGIN XA_UDChat_5C
+	SAY @2984 /*@2984=~And perhaps you're not taking it seriously enough.~*/
+	
+	= @2985 /*@2985=~These people are suspicious of their own kin. Do you honestly believe they'll overlook behavior that marks us as outsiders?~*/
+	
+	= @2986 /*@2986=~I've spent enough years as a soldier to know that carelessness gets people killed. And I have no intention of losing you because we couldn't exercise a little restraint. Please. Trust my judgment on this.~*/
+	
+	COPY_TRANS XACORWIB XA_UDChat_5A_End
+END
+
+IF ~~ THEN BEGIN XA_UDChat_6A
+	SAY @2958 /*@2958=~For the moment, yes. If that's what it takes to get us out of this wretched place alive.~*/
+	
+	IF ~~ THEN REPLY @2959 /*@2959=~That's easier said than done.~*/
+	GOTO XA_UDChat_7
+	
+	IF ~~ THEN REPLY @2989 /*@2989=~Then I'll simply have to make up for lost time once we're out of here.~*/
+	GOTO XA_UDChat_6B
+END
+
+IF ~~ THEN BEGIN XA_UDChat_6B
+	SAY @2990 /*@2990=~Heh. Is that a promise or a threat?~*/
+	
+	IF ~~ THEN REPLY @2991 /*@2991=~Whichever you prefer.~*/
+	GOTO XA_UDChat_6C
+END
+
+IF ~~ THEN BEGIN XA_UDChat_6C
+	SAY @2992 /*@2992=~Hmm. In that case, I believe I'll regard it as a promise. Though I should warn you, I have every intention of holding you to it.~*/
+	
+	IF ~~ THEN REPLY @2994 /*@2994=~I'm counting on it.~*/
+	GOTO XA_UDChat_End
+	
+	IF ~~ THEN REPLY @2993 /*@2993=~You really are remarkable woman, Schael. Even here, surrounded by enemies, you're thinking of my safety before your own happiness.~*/
+	GOTO XA_UDChat_6D
+END
+
+IF ~~ THEN BEGIN XA_UDChat_6D
+	SAY @2995 /*@2995=~(She blushes.)~*/
+	
+	= @2996 /*@2996=~You're giving me far too much credit. My mission aside, I can assure you that my motives aren't entirely selfless.~*/
+	
+	= @2997 /*@2997=~I want to leave this place alive and make it home to Rohma. And I want you beside me when I do.~*/
+	
+	= @2998 /*@2998=~If that means enduring a little loneliness now, it's a price I'm willing to pay.~*/
+	
+	IF ~~ THEN REPLY @2967 /*@2967=~You and I both. Just until we're safely back beneath the open sky.~*/
+	GOTO XA_UDChat_End
+END
+
+IF ~~ THEN BEGIN XA_UDChat_7
+	SAY @2960 /*@2960=~Don't you know I feel the same?~*/
+	
+	= @2961 /*@2961=~Every time you pass me, I want to reach for your hand. Every time you smile at me, I have to remind myself not to smile back.~*/
+	
+	= @2962 /*@2962=~And when we're alone, I find myself wondering whether we're truly alone, or whether some unseen watcher is waiting for us to make a mistake.~*/
+	
+	IF ~~ THEN REPLY @2963 /*@2963=~I hadn't realized it was troubling you so much.~*/
+	GOTO XA_UDChat_8
+	
+	IF ~~ THEN REPLY @2993 /*@2993=~You really are remarkable woman, Schael. Even here, surrounded by enemies, you're thinking of my safety before your own happiness.~*/
+	GOTO XA_UDChat_6D
+END
+
+IF ~~ THEN BEGIN XA_UDChat_8
+	SAY @2964 /*@2964=~I'm a soldier. I know how to keep my emotions in check when the situation demands it. But I've never found doing so quite as difficult as I do now.~*/
+	
+	IF ~~ THEN REPLY @2966 /*@2966=~Then I suppose I'll have to be patient.~*/
+	GOTO XA_UDChat_9
+	
+	IF ~~ THEN REPLY @2987 /*@2987=~Knowing you feel the same way makes this easier to bear. We'll get through this together.~*/
+	GOTO XA_UDChat_End
+END
+
+IF ~~ THEN BEGIN XA_UDChat_9
+	SAY @2967 /*@2967=~You and I both. Just until we're safely back beneath the open sky.~*/
+	
+	= @2968 /*@2968=~(A faint smile graces her face.)~*/
+	
+	= @2969 /*@2969=~Then, my love, I intend to make up for every moment we've lost down here.~*/
+	
+	IF ~~ THEN REPLY @2970 /*@2970=~I'll hold you to that promise.~*/
+	GOTO XA_UDChat_End
+END
+
+IF ~~ THEN BEGIN XA_UDChat_End
+	SAY @2971 /*@2971=~I should hope so. Now, straighten your shoulders and try to look as though you're contemplating someone's execution. We're attracting attention.~*/
+	
+	IF ~
+		GlobalLT("XA_LC_UDChatEndPoorly", "LOCALS", 1)
+	~ THEN GOTO XA_UDChat_End_Good
+
+	IF ~
+		!GlobalLT("XA_LC_UDChatEndPoorly", "LOCALS", 1)
+	~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN XA_UDChat_End_Good
+	SAY @3002 /*@2002=~And, <CHARNAME>... I love you. Don't ever doubt that.~*/
+
+	IF ~~ THEN REPLY @3003 /*@2003=~I love you too, Schael.~*/
+	GOTO XA_UDChat_End_Good2
+END
+
+IF ~~ THEN BEGIN XA_UDChat_End_Good2
+	SAY @3004 /*@2004=~Now, not another word. There are Drow approaching.~*/
+
+	IF ~~ THEN 
+	DO ~
+		IncrementGlobal("XA_LC_CorwinOpinionOfPlayer", "GLOBAL", 1)
+	~
+	EXIT
+END
+
 //{ BMAZZY
 APPEND BMAZZY
 	IF ~~ THEN BEGIN BCorwinMazzy2_BREAK

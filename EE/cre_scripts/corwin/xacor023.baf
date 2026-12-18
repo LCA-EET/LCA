@@ -595,6 +595,44 @@
 	END
 	//}
 
+	//{ Romance Talk UD
+	IF
+		Global("XA_LC_CorwinRomanceActive", "GLOBAL", 2)
+		GlobalLT("XA_LC_UDTalkTimerSet", "GLOBAL", 1)
+		AreaCheck("AR2200") // Ust Natha
+	THEN
+		RESPONSE #100
+			SetGlobalTimer("XA_LC_UDTalkTimer", "GLOBAL", TWO_HOURS)
+			SetGlobal("XA_LC_UDTalkTimerSet", "GLOBAL", 1)
+			Continue()
+	END
+
+	IF
+		Global("XA_LC_CorwinRomanceActive", "GLOBAL", 2)
+		Global("XA_LC_UDTalkTimerSet", "GLOBAL", 1)
+		GlobalTimerExpired("XA_LC_UDTalkTimer", "GLOBAL")
+		GlobalLT("XA_LC_UDChat", "GLOBAL", 1)
+		Global("XA_LC_CanTalkToPlayer", "LOCALS", 1)
+		OR(4)
+			AreaCheck("AR2200") // Ust Natha
+			AreaCheck("AR2201") // Ust Natha Temple
+			AreaCheck("AR2202") // Ust Natha Inn
+			AreaCheck("AR2203") // Ust Natha Inn, 2FL
+	THEN
+		RESPONSE #100
+			PlaySong(1001)
+			SetGlobal("XA_LC_UDChat", "GLOBAL", 1)
+	END
+
+	IF
+		Global("XA_LC_UDChat", "GLOBAL", 1)
+		Global("XA_LC_CanTalkToPlayer", "LOCALS", 1)
+	THEN
+		RESPONSE #100
+			Interact(Player1)
+	END
+	//}
+
 	IF
 		OR(2)
 			Global("XA_LC_CorwinCoverUD_Player", "GLOBAL", 2)

@@ -6,9 +6,12 @@
 * Gibberlings 3 Forum Post: https://www.gibberlings3.net/forums/topic/36832-announcing-love-conquers-all-lca-%E2%80%93-corwin-romance-mod-for-eet
 * Beamdog Forum Post: https://forums.beamdog.com/discussion/87688/announcing-love-conquers-all-lca-corwin-romance-mod-for-eet
 
-## v1.7.3 2026-12-01
+## v1.7.3 2026-12-17
 * Improved conditional logic in the Slaver Stockade dialogs.
 * Evil-aligned characters are no longer prohibited from sending a letter to Corwin.
+* Fixed a bug that prevented parties that killed Thrix in SoD from entering the basalt tower in ToB.
+* Added a new romance dialog to the Underdark portion of the protagonist's journey.
+* Included a larger version of the Narzugon portrait.
 
 ## v1.7.2 2026-11-16
 * Improved dialog scripting.
