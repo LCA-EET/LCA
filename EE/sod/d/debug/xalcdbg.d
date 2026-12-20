@@ -234,6 +234,25 @@ APPEND XALCDBG
 	IF ~~ THEN BEGIN XA_SoD_AdjustVariables
 		SAY @4005/* ~Adjust variables.~*/
 		
+		IF ~~ THEN REPLY @4064 /**/
+		DO ~
+			SetGlobal("XA_LC_WantToApologize", "GLOBAL", 1)
+			ActionOverride("BDCORWIN", StartDialog("BDCORWIJ", Player1))
+		~
+		GOTO XA_SoD_AdjustVariables
+
+		IF ~~ THEN REPLY @4063/*@4063=~SetGlobal("XA_LC_HamAndEggs", "GLOBAL", 1)~*/
+		DO ~
+			SetGlobal("XA_LC_HamAndEggs", "GLOBAL", 1)
+		~
+		GOTO XA_SoD_AdjustVariables
+
+		IF ~~ THEN REPLY @4062/*  ~xasodp1d~*/
+		DO ~
+			SetGlobal("XA_LC_Spring", "GLOBAL", 5)
+		~
+		GOTO XA_SoD_AdjustVariables
+		
 		IF ~~ THEN REPLY @4049
 		DO ~
 			SetGlobalTimer("bd_dream_timer", "GLOBAL", ONE_MINUTE)
@@ -361,6 +380,8 @@ APPEND XALCDBG
 	END
 	IF ~~ THEN BEGIN XA_SoD_CutsceneTest
 		SAY @4001 /* ~Cutscene Test~*/
+		
+		
 		
 		IF ~~ THEN REPLY @4061/*  ~XASPRING~*/
 		DO ~

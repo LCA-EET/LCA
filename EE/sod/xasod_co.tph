@@ -8,6 +8,11 @@ ACTION_IF (xalc_assistant = 1) THEN BEGIN
 	COMPILE EVALUATE_BUFFER ~%MOD_FOLDER%/sod/d/debug~
 END
 
+//{ SoD Track A
+	ADD_MUSIC xadream	~%MOD_FOLDER%/sod/mus/xadream.mus~
+	COPY ~%MOD_FOLDER%/sod/mus/xadreama.acm~ ~MUSIC/xadream/xadreama.acm~
+//}
+
 //{ Archery Boost
 	COPY ~%MOD_FOLDER%/sod/spl/xalcarch.spl~ ~override~
 	SAY NAME1 @2002				 /* ~Corwin's Tutelage~*/

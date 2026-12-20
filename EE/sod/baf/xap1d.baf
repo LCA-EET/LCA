@@ -15,3 +15,20 @@ THEN
 		StartCutSceneMode()
 		StartCutSceneEx("XATNTCS",FALSE)
 END
+
+IF
+	!Dead("Corwin")
+	InMyArea("Corwin")
+	GlobalGT("XA_LC_Spring", "GLOBAL", 4)
+	GlobalLT("XA_LC_SpringDream", "GLOBAL", 1)
+	See("BDTHAIRD")
+	OR(3)
+		AreaCheck("BD7100") // Troll Forest
+		AreaCheck("BD3000") // Allied Siege Camp
+		AreaCheck("BD1000") // Coast Way Crossing
+THEN
+	RESPONSE #100
+		SetGlobal("XA_LC_SpringDream", "GLOBAL", 1)
+		CreateCreature("XASODP1D", [-1.-1], N)
+		//ActionOverride("XASODP1D", StartDialog("XASODP1D", Player1))
+END

@@ -1,5 +1,5 @@
 //{ BDBELEGA
-EXTEND_BOTTOM BDBELEGA 0 5 40 47
+EXTEND_BOTTOM BDBELEGA 0 1 5 40 47
 	IF ~
 		Global("XA_LC_HotSpring", "GLOBAL", 1)
 		TimeOfDay(DAY)
@@ -26,9 +26,114 @@ EXTEND_BOTTOM BDBELEGA 0 5 40 47
 		SetGlobal("XA_LC_AskedAboutSpringAtNight", "GLOBAL", 1)
 	~
 	GOTO XA_ComeBackInTheMorning
+
+	IF ~
+		Global("XA_LC_HamAndEggs", "GLOBAL", 1)
+		IsGabber(Player1)
+		Gender(Player1, MALE)
+		!GlobalTimerExpired("XA_LC_HamAndEggsTimer", "GLOBAL")
+	~ THEN REPLY @66 /*@66 = ~Captain Corwin told there was some breakfast here for me?~*/
+	GOTO XA_Breakfast_M
+
+	IF ~
+		Global("XA_LC_HamAndEggs", "GLOBAL", 1)
+		IsGabber(Player1)
+		!Gender(Player1, MALE)
+		!GlobalTimerExpired("XA_LC_HamAndEggsTimer", "GLOBAL")
+	~ THEN REPLY @66 /*@66 = ~Captain Corwin told there was some breakfast here for me?~*/
+	GOTO XA_Breakfast_Here
+
+	IF ~
+		Global("XA_LC_HamAndEggs", "GLOBAL", 1)
+		IsGabber(Player1)
+		GlobalTimerExpired("XA_LC_HamAndEggsTimer", "GLOBAL")
+	~ THEN REPLY @66 /*@66 = ~Captain Corwin told there was some breakfast here for me?~*/
+	GOTO XA_Breakfast_GotCold
 END
 
 APPEND BDBELEGA
+
+	IF ~~ THEN BEGIN XA_Breakfast_GotCold
+		SAY @80 /*@80 = ~Yes, there WAS some breakfast, but it's gone now. You should've come sooner.~*/
+
+		COPY_TRANS BDBELEGA 5
+	END
+
+	IF ~~ THEN BEGIN XA_Breakfast_M
+		SAY @67 /*@67 = ~Ah, yes. The early 'riser'.~*/
+
+		IF ~~ THEN REPLY @68 /*@68 = ~What do you mean by that?~*/
+		GOTO XA_Breakfast_M_2
+	END
+
+	IF ~~ THEN BEGIN XA_Breakfast_M_2
+		SAY @69 /*@69 = ~Well, rumor's spread that you've been having some naughty dreams, passionately calling out for our young and lovely commander while you're making a mess of your knickers. And all this time I thought I was the one responsible for pitching the tents around here.~*/
+
+		IF ~~ THEN REPLY @70 /*@70 = ~Just give me my breakfast.~*/
+		GOTO XA_Breakfast_Here
+	END
+
+	IF ~~ THEN BEGIN XA_Breakfast_Here
+		SAY @71 /*@71 = ~Here you are...~ */
+
+		= @77 /*@77 = ~(He hands you a hot, hearty plate of sliced ham, scrambled eggs, and roasted potatoes with diced onions. It's been a long time since you were able to enjoy a meal quite like this.)~*/
+
+		IF ~~ THEN REPLY @78 /*@78 = ~This looks delicious. Thank you.~*/
+		GOTO XA_SheLikesYou
+	END
+
+	IF ~~ THEN BEGIN XA_SheLikesYou
+		SAY @79 /*@79 = ~She likes you, you know.~*/
+
+		IF ~~ THEN REPLY @72 /*@72 = ~Corwin?~*/
+		GOTO XA_SheLikesYou_A
+
+		IF ~~ THEN REPLY @74 /*@74 = ~What makes you say that?~*/
+		GOTO XA_SheLikesYou_B
+
+		IF ~~ THEN REPLY @81 /*@81 = ~She does a good job of hiding it.~*/
+		GOTO XA_SheLikesYou_C
+	END
+
+	IF ~~ THEN BEGIN XA_SheLikesYou_A
+		SAY @73 /*@73 = ~No, the Shining Lady. Of course I'm talking about Corwin.~*/
+
+		IF ~~ THEN REPLY @74 /*@74 = ~What makes you say that?~*/
+		GOTO XA_SheLikesYou_B
+
+		IF ~~ THEN REPLY @81 /*@81 = ~She does a good job of hiding it.~*/
+		GOTO XA_SheLikesYou_C
+	END
+
+	IF ~~ THEN BEGIN XA_SheLikesYou_B
+		SAY @75 /*@75 = ~Isn't it obvious? She saved you a plate of breakfast. She doesn't do that for anyone, especially a <PRO_MANWOMAN> who can't be bothered to wake at a timely hour.~*/
+
+		IF ~~ THEN
+		GOTO XA_WhatSheSees
+	END
+
+	IF ~~ THEN BEGIN XA_SheLikesYou_C
+		SAY @83 /*@83 = ~Are you kidding? She saved you a plate of breakfast. She doesn't do that for anyone, especially a <PRO_MANWOMAN> who can't be bothered to wake at a timely hour.~*/
+
+		IF ~~ THEN
+		GOTO XA_WhatSheSees
+	END
+
+	IF ~~ THEN BEGIN XA_WhatSheSees
+		SAY @82 /*@82 = ~I don't know what she sees in you, but I know a lot of men and women who'd consider you lucky.~*/
+
+		= @76 /*@76 = ~Anyway, enjoy your breakfast. I've work to do.~*/
+
+		IF ~~ THEN
+		DO ~
+			SetGlobal("XA_LC_Journal_CampTalk", "GLOBAL", 1)
+			SetGlobal("XA_LC_HamAndEggs", "GLOBAL", 2)
+			SetGlobalTimer("XA_LC_ApologizeTimer", "GLOBAL", TEN_HOURS)
+			ChangeStat(Player1, MAXHITPOINTS, 1, ADD)
+		~ 
+		EXIT
+	END
+
 	IF ~~ THEN BEGIN XA_GoToHotSpring
 		SAY @64 /* ~Oh, of course. The hero gets to use it, but not the quartermaster who keeps everything running smoothly. Kessler 'ere will escort you.~*/
 		IF ~~ THEN 

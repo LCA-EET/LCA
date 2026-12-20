@@ -1,0 +1,6 @@
+IF
+	Global("XA_LC_SpringDream", "GLOBAL", 1)
+THEN
+	RESPONSE #100
+		StartDialog("XASODP1D", Player1)
+END

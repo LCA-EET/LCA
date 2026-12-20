@@ -1,3 +1,30 @@
+//{ Apology Talk
+IF
+	GlobalTimerExpired("XA_LC_ApologizeTimer", "GLOBAL", TEN_HOURS)
+	GlobalLT("XA_LC_WantToApologize", "GLOBAL", 1)
+	InParty(Myself)
+	OR(3)
+		AreaCheck("BD7100") // Troll Forest
+		AreaCheck("BD3000") //Allied Siege Camp
+		AreaCheck("BD1000") // Coast Way Crossing
+THEN
+	RESPONSE #100
+		SetGlobal("XA_LC_WantToApologize", "GLOBAL", 1)
+END
+
+IF
+	Global("XA_LC_WantToApologize", "GLOBAL", 1)
+	!ActuallyInCombat()
+	OR(3)
+		AreaCheck("BD7100") // Troll Forest
+		AreaCheck("BD3000") //Allied Siege Camp
+		AreaCheck("BD1000") // Coast Way Crossing
+THEN
+	RESPONSE #100
+		StartDialog("BDCORWIJ", Player1)
+END
+//}
+
 //{ Amulet
 IF
 	GlobalLT("XA_LC_CorwinAmulet", "LOCALS", 1)

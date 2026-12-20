@@ -1,0 +1,24 @@
+IF
+	True()
+THEN
+	RESPONSE #100
+		CutSceneId(Player1)
+		HideGUI()
+		SetSequence(SEQ_AWAKE)
+		ActionOverride("xacc5", MoveToPoint([320.420]))
+		Wait(1)
+		FaceObject("xacc5")
+		Wait(1)
+		ActionOverride("xacc5", DestroySelf())
+		Wait(1)
+		DisplayStringHead(Player1, @1)
+		Wait(1)
+		FadeToColor([30.0],0)
+		Wait(3)
+		RestorePartyLocations()
+		Wait(1)
+		FadeFromColor([30.0],0)
+		Wait(1)
+		SetGlobal("XA_LC_Journal_Breakfast", "GLOBAL", 1)
+		EndCutSceneMode()
+END

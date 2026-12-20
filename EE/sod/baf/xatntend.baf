@@ -27,6 +27,7 @@ THEN
 		SmallWait(5)
 		UnhideGUI()
 		FadeFromColor([30.0],0)
+		SetGlobal("XA_LC_TentCSEnd", "GLOBAL", 1)
 		EndCutSceneMode()
 		
 END

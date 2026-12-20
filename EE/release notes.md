@@ -6,6 +6,10 @@
 * Gibberlings 3 Forum Post: https://www.gibberlings3.net/forums/topic/36832-announcing-love-conquers-all-lca-%E2%80%93-corwin-romance-mod-for-eet
 * Beamdog Forum Post: https://forums.beamdog.com/discussion/87688/announcing-love-conquers-all-lca-corwin-romance-mod-for-eet
 
+## v1.7.4 2026-12-19
+* The Windows installer is now based on Weidu version 251.
+* Added new romance dialogs, cutscenes and journal entries to SoD. 
+
 ## v1.7.3 2026-12-17
 * Improved conditional logic in the Slaver Stockade dialogs.
 * Evil-aligned characters are no longer prohibited from sending a letter to Corwin.

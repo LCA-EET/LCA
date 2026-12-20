@@ -1,3 +1,107 @@
+//{ Sweet Dreams
+IF
+	Global("XA_LC_Journal_SweetDreams", "GLOBAL", 1)
+THEN
+	RESPONSE #100
+	SetInterrupt(FALSE)
+	SetGlobal("XA_LC_Journal_SweetDreams", "GLOBAL", 0)
+	AddJournalEntry(@14, INFO) /* @14=~Sweet Dreams
+	I worked up the courage to apologize to Corwin for that embarrassing incident in the tent. Naturally, she couldn't resist having a little fun at my expense, though to her credit, she assured me that I had nothing to apologize for. Such things are perfectly natural, she explained, and hardly unusual among men and women who've spent long stretches on campaign.
+
+	There was a warmth beneath her teasing that I found strangely reassuring. I even managed a little flirtation of my own, which, to my delight, seemed to catch her off guard. I can only hope she realizes how often she occupies my thoughts, both waking and sleeping. Better still, perhaps I occasionally occupy hers.
+
+	As we parted, she wished me sweet dreams with a playful smirk. Gods, that woman knows precisely how to leave me flustered.~*/
+	SetInterrupt(TRUE)
+	Continue()
+END
+
+
+//}
+
+//{ The Talk of the Camp
+IF
+	Global("XA_LC_Journal_CampTalk", "GLOBAL", 1)
+	Gender(Player1, MALE)
+THEN
+	RESPONSE #100
+		SetInterrupt(FALSE)
+		SetGlobal("XA_LC_Journal_CampTalk", "GLOBAL", 0)
+		AddJournalEntry(@12, INFO) /* @12=~The Talk of the Camp
+		My embarrassing encounter with Captain Corwin this morning has already become the talk of the camp. When I approached Belegarm for breakfast, he greeted me as the early "riser" before launching into a thoroughly salacious account of my nocturnal activities. Apparently, I've been calling out Corwin's name in my sleep while making a mess of my knickers. Belegarm even remarked that he'd always thought he was the one responsible for pitching the tents in camp. The insufferable bastard seemed immensely pleased with himself.
+
+		As if that weren't enough, he then informed me that Corwin has taken a liking to me. His evidence? She'd saved me a plate of breakfast, something she apparently never does for anyone, especially a lazy adventurer who can't be bothered to rise at a decent hour. He even wondered aloud what she could possibly see in me, adding that plenty of others would consider themselves fortunate to receive such attention.
+
+		Perhaps Belegarm is right. Perhaps Corwin does feel something for me, despite her best efforts to conceal it. Gods know she's found her way into my thoughts often enough, and now my dreams as well. I can only hope that, when she closes her eyes at night, I sometimes find my way into hers. Though, given how quickly word of my own dreams has spread, I suspect she'd have the good sense to keep hers to herself.
+
+		And for all his insufferable teasing, I must admit that Belegarm made a fine breakfast. I can't remember the last time I enjoyed a meal quite so much.~*/
+		SetInterrupt(TRUE)
+		Continue()
+END
+//}
+
+//{ A Wonderful Breakfast, and Perhaps Something More
+IF
+	Global("XA_LC_Journal_CampTalk", "GLOBAL", 1)
+	Gender(Player1, FEMALE)
+THEN
+	RESPONSE #100
+		SetInterrupt(FALSE)
+		SetGlobal("XA_LC_Journal_CampTalk", "GLOBAL", 0)
+		AddJournalEntry(@13, INFO) /* @13=~A Wonderful Breakfast, and Perhaps Something More
+		When I went to see Belegarm for my breakfast this morning, he informed me that Corwin has taken a liking to me. His evidence? She'd saved me a plate of breakfast, something she apparently never does for anyone, especially a lazy adventurer who can't be bothered to rise at a decent hour. He even wondered aloud what she could possibly see in me, adding that plenty of others would consider themselves fortunate to receive such attention.
+
+		Perhaps Belegarm is right. Perhaps Corwin does feel something for me, despite her best efforts to conceal it. Gods know she's found her way into my thoughts often enough, and now my dreams as well. I can only hope that, when she closes her eyes at night, I sometimes find my way into hers. 
+
+		As for the breakfast, the ham, eggs, and roasted potatoes were delicious. I can't remember the last time I enjoyed a meal quite so much.~*/
+		SetInterrupt(TRUE)
+		Continue()
+END
+//}
+
+//{ Breakfast Awaits
+IF
+	Global("XA_LC_Journal_Breakfast", "GLOBAL", 1)
+	Gender(Player1, MALE)
+THEN
+	RESPONSE #100
+		SetInterrupt(FALSE)
+		SetGlobal("XA_LC_Journal_Breakfast", "GLOBAL", 0)
+		AddJournalEntry(@10, INFO) /* @10=~Breakfast Awaits
+		Corwin roused me from a particularly pleasant dream, only to notice that my body had betrayed its rather intimate nature. She arched her eyebrow knowingly as I hastily pulled the blanket higher, my face burning with embarrassment. Naturally, she couldn't resist teasing me about whatever, or whoever, had occupied my dreams.
+
+		She gave me five minutes to make myself presentable, adding that I should take care of my little problem in the meantime. And then, as though nothing unusual had happened, she promised to have Belegarm save me some breakfast.
+
+		That is Corwin for you. One moment, she can leave me utterly defenseless with little more than an amused look and a few well-chosen words. The next, she's back to being the dutiful captain, concerned with the march ahead and whether I have eaten. I wonder if she realizes just how thoroughly she has unsettled me.
+
+		The most embarrassing part? I suspect she knows perfectly well that she was the one I was dreaming about. And judging by her knowing smile, I doubt she'll let me forget it. 
+
+		In any case, I'm hungry, and I should speak to Belegarm before my breakfast gets cold.~*/
+		SetInterrupt(TRUE)
+		Continue()
+END
+//}
+
+//{ Breakfast
+IF
+	Global("XA_LC_Journal_Breakfast", "GLOBAL", 1)
+	Gender(Player1, FEMALE)
+THEN
+	RESPONSE #100
+		SetInterrupt(FALSE)
+		SetGlobal("XA_LC_Journal_Breakfast", "GLOBAL", 0)
+		AddJournalEntry(@11, INFO) /* @11=~Breakfast Awaits
+		Corwin roused me from a particularly pleasant dream, after I apparently cried out her name. Naturally, she couldn't resist teasing me about whatever, or whoever, had occupied my dreams. And then, as though nothing unusual had happened, she promised to have Belegarm save me some breakfast.
+
+		That is Corwin for you. One moment, she can leave me utterly defenseless with little more than an amused look and a few well-chosen words. The next, she's back to being the dutiful captain, concerned with the march ahead and whether I have eaten. I wonder if she realizes just how thoroughly she has unsettled me.
+
+		The most embarrassing part? I suspect she knows perfectly well that she was the one I was dreaming about. And judging by her knowing smile, I doubt she'll let me forget it. 
+
+		In any case, I'm hungry, and I should speak to Belegarm before my breakfast gets cold.~*/
+		SetInterrupt(TRUE)
+		Continue()
+END
+//}
+
 //{ Mineral Spring
 IF
 	Global("XA_LC_Journal_Spring", "GLOBAL", 1)
@@ -6,7 +110,13 @@ THEN
 		SetInterrupt(FALSE)
 		SetGlobal("XA_LC_Journal_Spring", "GLOBAL", 0)
 		AddJournalEntry(@9, INFO) /* @9=~Mineral Spring
-Captain Corwin and I enjoyed a relaxing, though brief, respite in a hot spring not far from the Flaming Fist encampment. I feel revitalized and ready for whatever awaits me.~ */
+		Corwin accompanied me to a secluded hot spring in the woods not far from camp today. The water was wonderfully soothing, though I was surprised when she insisted on standing guard while I bathed. Apparently, the Dukes would take a dim view of their celebrated hero being devoured by a bear or mountain lion while naked as a jaybird. 
+
+		After I'd finished, Corwin announced that she intended to enjoy the spring herself. I was assigned sentry duty, with strict orders to keep watch for danger and, more importantly, to keep my eyes to myself. I obeyed, though I confess that hearing her soft and sensual moans as she immersed herself in the warm water tested my will considerably. When she emerged, looking thoroughly refreshed, I couldn't resist remarking on how much she'd seemed to enjoy herself. The blush that colored her cheeks was a rare and delightful sight. She quickly reminded me that duty called and suggested we return to camp before rumors began to spread. Given the circumstances, I suspect she was more concerned about the latter.
+
+		As pleasant as the spring was, I find myself dwelling less on the warmth of the water than on the woman who shared that quiet afternoon with me. Corwin may insist upon propriety, but there's a mischievous side to her that I find increasingly irresistible. I respected her wishes and kept my back turned, though one question continues to occupy my thoughts:
+
+		What might have happened if I'd turned around?~ */
 		AddXPObject(Player1, 2000)
 		AddXPObject("CORWIN", 2000)
 		SetInterrupt(TRUE)
@@ -102,25 +212,10 @@ After she questioned me, I told Captain Corwin the truth of my bloody lineage. T
 END
 //}
 
-//{ Tent Cutscene
-IF
-	Global("XA_LC_Journal_TentCutscene", "GLOBAL", 1)
-THEN
-	RESPONSE #100
-		SetInterrupt(FALSE)
-		AddJournalEntry(@6, INFO) /*@6=~Duty Rosters
-Captain Corwin took some time to go over the duty rosters for the camp with me. It was an eye-opening experience, in more ways than one.~ */
-		ChangeStat("Corwin", XP, 5000, ADD)
-		ChangeStat(Player1, XP, 5000, ADD)
-		SetGlobal("XA_LC_Journal_TentCutscene", "GLOBAL", 0)
-		SetInterrupt(TRUE)
-		Continue()
-END
-//}
-
 //{ Deserter
 IF
 	Global("XA_LC_Journal_Deserter", "GLOBAL", 1)
+	Global("XA_LC_TentCSEnd", "GLOBAL", 1)
 THEN
 	RESPONSE #100
 		SetInterrupt(FALSE)
@@ -135,6 +230,7 @@ END
 
 IF
 	Global("XA_LC_Journal_Deserter", "GLOBAL", 2)
+	Global("XA_LC_TentCSEnd", "GLOBAL", 1)
 THEN
 	RESPONSE #100
 		SetInterrupt(FALSE)
@@ -144,6 +240,23 @@ Captain Corwin informed me that a soldier had been caught after he had deserted 
 		ChangeStat(Player1, XP, 5000, ADD)
 		SetGlobal("XA_LC_Journal_Deserter", "GLOBAL", 0)
 		IncrementGlobal("XA_LC_CorwinOpinionOfPlayer", "GLOBAL", 1)
+		SetInterrupt(TRUE)
+		Continue()
+END
+//}
+
+//{ Tent Cutscene
+IF
+	Global("XA_LC_Journal_TentCutscene", "GLOBAL", 1)
+	Global("XA_LC_TentCSEnd", "GLOBAL", 1)
+THEN
+	RESPONSE #100
+		SetInterrupt(FALSE)
+		AddJournalEntry(@6, INFO) /*@6=~Duty Rosters
+Captain Corwin took some time to go over the duty rosters for the camp with me. It was an eye-opening experience, in more ways than one.~ */
+		ChangeStat("Corwin", XP, 5000, ADD)
+		ChangeStat(Player1, XP, 5000, ADD)
+		SetGlobal("XA_LC_Journal_TentCutscene", "GLOBAL", 0)
 		SetInterrupt(TRUE)
 		Continue()
 END
