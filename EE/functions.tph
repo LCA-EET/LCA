@@ -9,6 +9,18 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
 */
 
 //{ Action Functions
+DEFINE_ACTION_FUNCTION xa_detectEET
+	BEGIN
+		ACTION_IF (GAME_IS ~eet~) THEN BEGIN
+			OUTER_SET isEET = 1
+			PRINT ~Enhanced Edition Trilogy (EET) mod has been detected.~ 
+		END ELSE BEGIN
+			OUTER_SET isEET = 0
+			PRINT ~Enhanced Edition Trilogy (EET) mod has NOT been detected.~ 
+		END
+	END
+
+
 DEFINE_ACTION_FUNCTION xa_copyspellbook
 	INT_VAR
 		strrefID = 0
