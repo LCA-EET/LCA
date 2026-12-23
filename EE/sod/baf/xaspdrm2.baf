@@ -1,0 +1,49 @@
+IF
+	True()
+THEN
+	RESPONSE #100
+		CutSceneId(Player1)
+		SetGlobal("XA_LC_Tent2", "MYAREA", 1)
+		FadeFromColor([30.0],0)
+		//DisplayStringHead(Player1, @0)
+		Wait(2)
+		ActionOverride("xacc5", FaceObject(Player1))
+		SmallWait(1)
+		DisplayStringHead("xacc5", @1) /* @1=~(She nudges your ribs with her boot.)~*/
+		Wait(3)
+		DisplayStringHead("xacc5", @2) /* @2=~Wake up.~*/
+		Wait(2)
+		DisplayStringHead(Player1, @3) /* @3=~Unhhh.... oh, Sch - Captain?~*/
+		Wait(2)
+		DisplayStringHead("xacc5", @4) /* @4=~Mm hmm.~*/
+		Wait(2)
+		DisplayStringHead(Player1, @5) /* @5=~Where are the others?~*/
+		Wait(3)
+		DisplayStringHead("xacc5", @6) /* @6=~Already on line for breakfast. The quartermaster whipped up some ham and eggs for the camp.~ */
+		Wait(5)
+		DisplayStringHead(Player1, @7) /* @7=~Sounds good... What are you doing here?~~*/
+		Wait(3)
+		DisplayStringHead("xacc5", @8) /* @8=~You were calling my name. Loudly. In your sleep.~ */
+		Wait(3)
+		DisplayStringHead("BDFF1000", @9) /* @9=~*Chuckle**/
+		DisplayStringHead("BDFF1001", @10) /* @10=~*Snicker**/
+		Wait(2)
+		ActionOverride("xacc5", FaceObject("BDFF1000"))
+		Wait(1)
+		DisplayStringHead("xacc5", @11) /* @11=~Enough. Wait outside. I'll be with you shortly.~ */
+		Wait(2)
+		DisplayStringHead("BDFF1000", @12) /* @12=~Yes, ma'am.~*/
+		DisplayStringHead("BDFF1001", @13) /* @13=~Yes Captain.~*/
+		Wait(1)
+		ActionOverride("BDFF1000", MoveToPoint([290.420]))
+		ActionOverride("BDFF1001", MoveToPoint([320.420]))
+		Wait(1)
+		ActionOverride("xacc5", Face(S))
+		Wait(1)
+		ActionOverride("BDFF1000", DestroySelf())
+		ActionOverride("BDFF1001", DestroySelf())
+		ActionOverride("xacc5", FaceObject(Player1))
+		Wait(1)
+		EndCutSceneMode()
+		ActionOverride("xacc5", StartDialog("XACC5", Player1))
+END

@@ -1,0 +1,8 @@
+IF
+    GlobalLT("XA_LC_Tent2", "MYAREA", 1)
+THEN
+    RESPONSE #100
+        PlaySong(32224)
+        StartCutSceneMode()
+		StartCutSceneEx("XASPDRM2",FALSE)
+END

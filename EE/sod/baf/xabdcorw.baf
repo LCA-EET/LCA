@@ -1,6 +1,6 @@
 //{ Apology Talk
 IF
-	GlobalTimerExpired("XA_LC_ApologizeTimer", "GLOBAL", TEN_HOURS)
+	GlobalTimerExpired("XA_LC_ApologizeTimer", "GLOBAL")
 	GlobalLT("XA_LC_WantToApologize", "GLOBAL", 1)
 	InParty(Myself)
 	OR(3)

@@ -33,8 +33,9 @@ INCLUDE ~%MOD_FOLDER%/sod/xasod_co.tph~
 	
 	COPY_EXISTING ~xatent.are~ ~override/xatent2.are~
 	WRITE_ASCII 0x19C ~xacc5~ #8
-	WRITE_LONG 0x798 xadream
-	WRITE_LONG 0x79C xadream
+	WRITE_ASCII 0x94 ~xatent2~ #8
+	WRITE_LONG 0x798 0
+	WRITE_LONG 0x79C 0
 //}
 
 //{ Archery Clearing Cutscene Area
@@ -69,6 +70,11 @@ INCLUDE ~%MOD_FOLDER%/sod/xasod_co.tph~
 
 COMPILE EVALUATE_BUFFER ~%MOD_FOLDER%/sod/baf~
 COMPILE EVALUATE_BUFFER ~%MOD_FOLDER%/sod/d~
+
+COPY_EXISTING ~xatent2.bcs~ ~override~
+DECOMPILE_AND_PATCH BEGIN
+	REPLACE_TEXTUALLY ~PlaySong(32224)~ ~PlaySong(%xadream%)~
+END
 
 //{ Scripting Modifications
 	EXTEND_TOP ~bd0104.bcs~ 	~%MOD_FOLDER%/sod/baf/xabd0104.baf~
